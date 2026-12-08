@@ -1,0 +1,22 @@
+# Qt / 构建产物
+*.pro.user
+*.pro.user.*
+.qmake.stash
+Makefile*
+debug/
+release/
+build/
+build-*/
+*.o
+*.obj
+*.exe
+*.log
+
+# 本地数据库与运行数据
+*.db
+*.db-journal
+
+# IDE
+.vs/
+.vscode/
+.idea/

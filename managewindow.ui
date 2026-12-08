@@ -1,0 +1,804 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ManageWindow</class>
+ <widget class="QMainWindow" name="ManageWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>920</width>
+    <height>620</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>员工管理系统 - 管理主界面</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayoutMain">
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="tabEmployee">
+       <attribute name="title">
+        <string>员工管理</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayoutEmployee">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayoutSearch">
+          <item>
+           <widget class="QLabel" name="labelSearch">
+            <property name="text">
+             <string>搜索(姓名/卡号):</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="editEmpSearch"/>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnEmpSearch">
+            <property name="text">
+             <string>查询</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnEmpRefresh">
+            <property name="text">
+             <string>显示全部</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tableEmployee"/>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelEmpTip">
+          <property name="text">
+           <string>提示：点击表格中的某一行，可将该员工信息填入下方编辑区。</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QGridLayout" name="gridLayoutForm">
+          <item row="0" column="0">
+           <widget class="QLabel" name="labelName">
+            <property name="text">
+             <string>姓名</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLineEdit" name="editEmpName"/>
+          </item>
+          <item row="0" column="2">
+           <widget class="QLabel" name="labelAge">
+            <property name="text">
+             <string>年龄</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="3">
+           <widget class="QSpinBox" name="spinEmpAge"/>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="labelSex">
+            <property name="text">
+             <string>性别</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QComboBox" name="comboEmpSex"/>
+          </item>
+          <item row="1" column="2">
+           <widget class="QLabel" name="labelCard">
+            <property name="text">
+             <string>卡号</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="3">
+           <widget class="QLineEdit" name="editEmpCard"/>
+          </item>
+          <item row="1" column="4">
+           <widget class="QPushButton" name="btnEmpGetCard">
+            <property name="text">
+             <string>刷卡获取卡号</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayoutOps">
+          <item>
+           <widget class="QPushButton" name="btnEmpAdd">
+            <property name="text">
+             <string>新增员工</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnEmpUpdate">
+            <property name="text">
+             <string>修改选中</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnEmpDelete">
+            <property name="text">
+             <string>删除选中</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnEmpClear">
+            <property name="text">
+             <string>清空编辑区</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="labelEmpCount">
+            <property name="text">
+             <string>员工总数：0</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabCheckIn">
+       <attribute name="title">
+        <string>考勤打卡</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayoutCheckIn">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayoutCheckIn">
+          <item>
+           <widget class="QLabel" name="labelCheckCard">
+            <property name="text">
+             <string>员工卡号:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="editCheckCard"/>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnCheckIn">
+            <property name="text">
+             <string>打卡</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnTodayRefresh">
+            <property name="text">
+             <string>刷新</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="checkAutoCheckIn">
+            <property name="text">
+             <string>刷卡自动打卡</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelTodayTitle">
+          <property name="text">
+           <string>今日打卡记录</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tableToday"/>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelTodayCount">
+          <property name="text">
+           <string>今日已打卡人数：0</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabRecord">
+       <attribute name="title">
+        <string>考勤记录</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayoutRecord">
+        <item>
+         <layout class="QGridLayout" name="gridLayoutQuery">
+          <item row="0" column="0">
+           <widget class="QLabel" name="labelRcCard">
+            <property name="text">
+             <string>卡号(可模糊)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLineEdit" name="editRcCard"/>
+          </item>
+          <item row="0" column="2">
+           <widget class="QLabel" name="labelRcFrom">
+            <property name="text">
+             <string>起始日期</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="3">
+           <widget class="QDateEdit" name="dateRcFrom">
+            <property name="calendarPopup">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="labelRcTo">
+            <property name="text">
+             <string>结束日期</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QDateEdit" name="dateRcTo">
+            <property name="calendarPopup">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="2">
+           <widget class="QPushButton" name="btnRcQuery">
+            <property name="text">
+             <string>查询</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="3">
+           <widget class="QPushButton" name="btnRcExport">
+            <property name="text">
+             <string>导出CSV</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tableRecord"/>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelRcCount">
+          <property name="text">
+           <string>记录条数：0</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabRfid">
+       <attribute name="title">
+        <string>串口调试</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayoutRfid">
+        <item>
+         <layout class="QGridLayout" name="gridLayoutSerial">
+          <item row="0" column="0">
+           <widget class="QLabel" name="labelPort">
+            <property name="text">
+             <string>串口</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QComboBox" name="comboPort"/>
+          </item>
+          <item row="0" column="2">
+           <widget class="QPushButton" name="btnScanPort">
+            <property name="text">
+             <string>扫描串口</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="3">
+           <widget class="QLabel" name="labelBaud">
+            <property name="text">
+             <string>波特率</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="4">
+           <widget class="QComboBox" name="comboBaud">
+            <item>
+             <property name="text">
+              <string>115200</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>9600</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>4800</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="labelDataBits">
+            <property name="text">
+             <string>数据位</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QComboBox" name="comboDataBits">
+            <item>
+             <property name="text">
+              <string>8</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>7</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>6</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>5</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="1" column="2">
+           <widget class="QLabel" name="labelStopBits">
+            <property name="text">
+             <string>停止位</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="3">
+           <widget class="QComboBox" name="comboStopBits">
+            <item>
+             <property name="text">
+              <string>1</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>1.5</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>2</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="1" column="4">
+           <widget class="QLabel" name="labelParity">
+            <property name="text">
+             <string>校验位</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="5">
+           <widget class="QComboBox" name="comboParity">
+            <item>
+             <property name="text">
+              <string>无</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>奇校验</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>偶校验</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayoutOpen">
+          <item>
+           <widget class="QPushButton" name="btnOpenPort">
+            <property name="text">
+             <string>打开串口</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnClosePort">
+            <property name="text">
+             <string>关闭串口</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="labelPortState">
+            <property name="text">
+             <string>状态：未打开</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacerRfid">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayoutCard">
+          <item>
+           <widget class="QLabel" name="labelCardTitle">
+            <property name="text">
+             <string>当前刷卡卡号：</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="labelLastCard">
+            <property name="text">
+             <string>(等待刷卡...)</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnGetCard">
+            <property name="text">
+             <string>获取卡号(get)</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelLogTitle">
+          <property name="text">
+           <string>串口通信日志：</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPlainTextEdit" name="textRfidLog">
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabWallet">
+       <attribute name="title">
+        <string>余额管理</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayoutWallet">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayoutCard2">
+          <item>
+           <widget class="QLabel" name="labelCardTitle2">
+            <property name="text">
+             <string>当前卡片：</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="labelWalletCard">
+            <property name="text">
+             <string>(请刷卡获取卡片)</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnWalletGetCard">
+            <property name="text">
+             <string>刷卡获取卡号</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="groupBalance">
+          <property name="title">
+           <string>卡内余额</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayoutBalance">
+           <item>
+            <widget class="QLabel" name="labelBalance">
+             <property name="font">
+              <font>
+               <pointsize>28</pointsize>
+               <weight>75</weight>
+               <bold>true</bold>
+              </font>
+             </property>
+             <property name="text">
+              <string>--</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelBalanceTip">
+             <property name="text">
+              <string>余额由卡内钱包读出，操作前请先确保已获取卡片</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <layout class="QGridLayout" name="gridLayoutWalletOps">
+          <item row="0" column="0">
+           <widget class="QLabel" name="labelAmount">
+            <property name="text">
+             <string>金额</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QSpinBox" name="spinAmount">
+            <property name="maximum">
+             <number>1000</number>
+            </property>
+            <property name="singleStep">
+             <number>10</number>
+            </property>
+            <property name="value">
+             <number>100</number>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="2">
+           <widget class="QPushButton" name="btnWalletInit">
+            <property name="text">
+             <string>初始化钱包</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0" colspan="2">
+           <widget class="QPushButton" name="btnWalletAdd">
+            <property name="text">
+             <string>充值</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="2">
+           <widget class="QPushButton" name="btnWalletDel">
+            <property name="text">
+             <string>扣款</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0" colspan="3">
+           <widget class="QPushButton" name="btnWalletBalance">
+            <property name="text">
+             <string>刷新余额</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelWalletLogTitle">
+          <property name="text">
+           <string>操作日志：</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPlainTextEdit" name="textWalletLog">
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabFace">
+       <attribute name="title">
+        <string>人脸考勤</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayoutFace">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayoutFaceOps">
+          <item>
+           <widget class="QPushButton" name="btnCamStart">
+            <property name="text">
+             <string>打开摄像头</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnCamStop">
+            <property name="text">
+             <string>关闭摄像头</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnFaceEnroll">
+            <property name="text">
+             <string>为选中员工录入人脸</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="checkFaceAutoCheckIn">
+            <property name="text">
+             <string>识别到人脸自动打卡</string>
+            </property>
+            <property name="checked">
+             <bool>false</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacerFace">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelCamView">
+          <property name="minimumSize">
+           <size>
+            <width>480</width>
+            <height>360</height>
+           </size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">background-color: #202020; color: #cccccc;</string>
+          </property>
+          <property name="text">
+           <string>摄像头画面（点击“打开摄像头”后显示）</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelFaceResult">
+          <property name="font">
+           <font>
+            <pointsize>12</pointsize>
+            <weight>75</weight>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="text">
+           <string>识别状态：未启动</string>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayoutFaceInfo">
+          <item>
+           <widget class="QLabel" name="labelFaceBase">
+            <property name="text">
+             <string>人脸底库：0 人</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="labelFaceSim">
+            <property name="text">
+             <string>相似度：--</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacerFaceInfo">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QPlainTextEdit" name="textFaceLog">
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+          <property name="maximumHeight">
+           <number>140</number>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menuBar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>920</width>
+     <height>17</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuSystem">
+    <property name="title">
+     <string>系统</string>
+    </property>
+    <addaction name="actionLogout"/>
+   </widget>
+   <addaction name="menuSystem"/>
+  </widget>
+  <widget class="QStatusBar" name="statusBar"/>
+  <action name="actionLogout">
+   <property name="text">
+    <string>注销登录</string>
+   </property>
+  </action>
+ </widget>
+ <layoutdefault spacing="6" margin="11"/>
+ <resources/>
+ <connections/>
+</ui>
